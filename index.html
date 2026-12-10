@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank | Neon Fintech</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Background Neon Orbs (Visible through transparent glass) -->
+    <div class="bg-orb orb-cyan"></div>
+    <div class="bg-orb orb-purple"></div>
+    <div class="bg-orb orb-blue"></div>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-badge">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <h2>NovaBank</h2>
+                    <span>NEON FINTECH</span>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#" class="active" data-page="dashboard">
+                    <i class="fa-solid fa-border-all"></i> Dashboard
+                </a>
+                <a href="#" data-page="accounts">
+                    <i class="fa-solid fa-users"></i> Accounts
+                </a>
+                <a href="#" data-page="transfer">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i> Fund Transfer
+                </a>
+                <a href="#" data-page="deposit">
+                    <i class="fa-solid fa-download"></i> Deposit
+                </a>
+                <a href="#" data-page="withdraw">
+                    <i class="fa-solid fa-upload"></i> Withdraw
+                </a>
+                <a href="#" data-page="transactions">
+                    <i class="fa-solid fa-list-ul"></i> Transactions
+                </a>
+                <a href="#" data-page="balance">
+                    <i class="fa-solid fa-circle-info"></i> Balance Inquiry
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="pulse-dot"></span>
+                    <div>
+                        <strong>Core Engine Ready</strong>
+                        <small>C++ Sync Mode</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="topbar">
+                <div>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                    <p id="pageSubtitle">Real-time financial control center</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" id="topbarCreateBtn" class="btn-gradient">
+                        <i class="fa-solid fa-plus"></i> New Account
+                    </button>
+
+                    <button type="button" class="icon-bell" title="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+
+                    <div class="profile">
+                        <div class="avatar">AA</div>
+                        <div>
+                            <strong>Abdul Aali</strong>
+                            <small>Admin</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ==================== 1. DASHBOARD PAGE ==================== -->
+            <div id="dashboardPage" class="page-section">
+
+                <!-- Top Row: Glowing Welcome Card + 3D Virtual Card -->
+                <div class="hero-grid">
+                    <section class="glass-panel neon-border-card welcome-card">
+                        <h1>Welcome Back,<br>Abdul Aali</h1>
+                        <span class="sub-tag">DIGITAL CORE v2.6</span>
+                        <p>Manage customer vaults, execute instant PKR transfers, and monitor live banking operations.</p>
+                        <div class="hero-btns">
+                            <button type="button" id="heroCreateBtn" class="btn-gradient">
+                                <i class="fa-solid fa-plus"></i> Open Account
+                            </button>
+                            <button type="button" data-goto="transfer" class="btn-translucent">
+                                <i class="fa-solid fa-paper-plane"></i> Send Money
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Floating 3D Virtual Card -->
+                    <section class="virtual-card-wrapper">
+                        <div class="virtual-card">
+                            <div class="vcard-glow"></div>
+                            <div class="vcard-top">
+                                <span class="vcard-brand">NOVA VAULT</span>
+                                <div class="vcard-chip-group">
+                                    <div class="vcard-chip"></div>
+                                    <i class="fa-solid fa-wifi vcard-wifi"></i>
+                                </div>
+                            </div>
+
+                            <div class="vcard-balance">
+                                <small>Total Liquidity</small>
+                                <h2 id="cardTotalBalance">Rs. 0.00</h2>
+                            </div>
+
+                            <div class="vcard-bottom">
+                                <div>
+                                    <strong>ABDUL AALI</strong>
+                                </div>
+                                <div style="text-align: right;">
+                                    <small>ACTIVE VAULTS</small>
+                                    <strong id="cardAccountCount">00 / 100</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Middle Row: 4 Glass Stat Cards -->
+                <section class="stats-grid">
+                    <div class="glass-panel stat-card">
+                        <div class="stat-head">
+                            <i class="fa-solid fa-users icon-cyan"></i>
+                            <span>Total Accounts</span>
+                        </div>
+                        <h2 id="statTotalAccounts">0</h2>
+                        <small>Registered customer vaults</small>
+                    </div>
+
+                    <div class="glass-panel stat-card">
+                        <div class="stat-head">
+                            <i class="fa-solid fa-vault icon-purple"></i>
+                            <span>Total Liquidity</span>
+                        </div>
+                        <h2 id="statTotalBalance">Rs. 0.00</h2>
+                        <small>Combined PKR balance</small>
+                    </div>
+
+                    <div class="glass-panel stat-card">
+                        <div class="stat-head">
+                            <i class="fa-solid fa-arrow-trend-up icon-green"></i>
+                            <span>Total Deposits</span>
+                        </div>
+                        <h2 id="statTotalDeposits">Rs. 0.00</h2>
+                        <small>Credited PKR volume</small>
+                    </div>
+
+                    <div class="glass-panel stat-card">
+                        <div class="stat-head">
+                            <i class="fa-solid fa-arrow-trend-down icon-orange"></i>
+                            <span>Total Withdrawals</span>
+                        </div>
+                        <h2 id="statTotalWithdrawals">Rs. 0.00</h2>
+                        <small>Debited PKR volume</small>
+                    </div>
+                </section>
+
+                <!-- Bottom Grid: Chart + Quick Operations + Live Activity Feed -->
+                <div class="bottom-grid">
+                    <!-- Liquidity Growth Chart -->
+                    <section class="glass-panel chart-panel">
+                        <div class="panel-header">
+                            <h3>Liquidity Growth</h3>
+                            <span class="glass-pill">Last 6 Months</span>
+                        </div>
+
+                        <div class="chart">
+                            <div class="chart-col">
+                                <div class="bar bar-cyan" style="height: 38%;"></div>
+                                <span>Jul</span>
+                            </div>
+                            <div class="chart-col">
+                                <div class="bar bar-cyan" style="height: 52%;"></div>
+                                <span>Aug</span>
+                            </div>
+                            <div class="chart-col">
+                                <div class="bar bar-cyan" style="height: 45%;"></div>
+                                <span>Sep</span>
+                            </div>
+                            <div class="chart-col">
+                                <div class="bar bar-blue" style="height: 68%;"></div>
+                                <span>Oct</span>
+                            </div>
+                            <div class="chart-col">
+                                <div class="bar bar-purple" style="height: 82%;"></div>
+                                <span>Nov</span>
+                            </div>
+                            <div class="chart-col">
+                                <div class="bar bar-neon" style="height: 98%;"></div>
+                                <span>Dec</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Quick Operations -->
+                    <section class="glass-panel quick-panel">
+                        <div class="panel-header">
+                            <h3>Quick Operations</h3>
+                        </div>
+
+                        <div class="quick-list">
+                            <button type="button" id="quickCreateAccount">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Create Account</span>
+                            </button>
+                            <button type="button" data-goto="deposit">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Deposit Money</span>
+                            </button>
+                            <button type="button" data-goto="withdraw">
+                                <i class="fa-solid fa-upload"></i>
+                                <span>Withdraw Money</span>
+                            </button>
+                            <button type="button" data-goto="transfer">
+                                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                                <span>Transfer Money</span>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Live Activity Feed -->
+                <section class="glass-panel" style="margin-top: 22px;">
+                    <div class="panel-header" style="margin-bottom: 14px;">
+                        <h3>Live Activity Feed</h3>
+                        <a href="#" data-goto="transactions" class="view-all-link">View All</a>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Account No.</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactionsBody">
+                                <tr>
+                                    <td colspan="4">No recent transactions yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ==================== 2. ACCOUNTS PAGE ==================== -->
+            <section id="accountsPage" class="page-section" style="display: none;">
+                <div class="page-top-bar">
+                    <div>
+                        <h2>Account Directory</h2>
+                        <p>Search customer vaults or create a new account</p>
+                    </div>
+                    <button type="button" id="openAccountModal" class="btn-gradient">
+                        <i class="fa-solid fa-plus"></i> Create New Account
+                    </button>
+                </div>
+
+                <div class="glass-panel" style="margin-bottom: 22px;">
+                    <h3 style="margin-bottom: 14px; font-size: 16px;">Search Account</h3>
+                    <div class="search-row">
+                        <div class="glass-input" style="flex: 1;">
+                            <i class="fa-solid fa-hashtag"></i>
+                            <input type="number" id="searchAccountNumber" placeholder="Enter account number (e.g. 1001)" min="1">
+                        </div>
+                        <button type="button" id="searchAccountBtn" class="btn-gradient">Search</button>
+                    </div>
+                    <div id="searchResult" class="result-box"></div>
+                </div>
+
+                <div class="glass-panel">
+                    <div class="panel-header" style="margin-bottom: 14px;">
+                        <h3>All Registered Accounts</h3>
+                        <span id="accountCount" class="glass-pill">0 Accounts</span>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Account No.</th>
+                                    <th>Customer Full Name</th>
+                                    <th>Balance (PKR)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="accountsTableBody">
+                                <tr><td colspan="3">No accounts available.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 3. FUND TRANSFER PAGE ==================== -->
+            <section id="transferPage" class="page-section" style="display: none;">
+                <div class="center-box">
+                    <div class="glass-panel neon-border-card form-card">
+                        <div class="form-card-head">
+                            <div class="head-badge"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+                            <h2>Inter-Account Fund Transfer</h2>
+                            <p>Instant zero-fee transfer between customer vaults</p>
+                        </div>
+
+                        <form id="transferForm" class="glass-form">
+                            <div class="field">
+                                <label>Sender Account Number</label>
+                                <div class="glass-input">
+                                    <i class="fa-solid fa-user-minus"></i>
+                                    <input type="number" id="senderAccount" placeholder="e.g. 1001" min="1" required>
+                                </div>
+                                <small id="senderPreview" class="live-preview"></small>
+                            </div>
+
+                            <div class="field">
+                                <label>Receiver Account Number</label>
+                                <div class="glass-input">
+                                    <i class="fa-solid fa-user-plus"></i>
+                                    <input type="number" id="receiverAccount" placeholder="e.g. 1002" min="1" required>
+                                </div>
+                                <small id="receiverPreview" class="live-preview"></small>
+                            </div>
+
+                            <div class="field">
+                                <label>Transfer Amount (PKR)</label>
+                                <div class="glass-input">
+                                    <i class="fa-solid fa-coins"></i>
+                                    <input type="number" id="transferAmount" placeholder="0.00" min="0.01" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-gradient full-btn">
+                                <i class="fa-solid fa-paper-plane"></i> Transfer Funds
+                            </button>
+                        </form>
+                        <div id="transferResult" class="result-box"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 4. DEPOSIT PAGE ==================== -->
+            <section id="depositPage" class="page-section" style="display: none;">
+                <div class="center-box">
+                    <div class="glass-panel neon-border-card form-card">
+                        <div class="form-card-head">
+                            <div class="head-badge green-badge"><i class="fa-solid fa-download"></i></div>
+                            <h2>Deposit Money</h2>
+                            <p>Add PKR funds to an existing account</p>
+                        </div>
+
+                        <form id="depositForm" class="glass-form">
+                            <div class="field">
+                                <label>Account Number</label>
+                                <div class="glass-input">
+                                    <i class="fa-solid fa-hashtag"></i>
+                                    <input type="number" id="depositAccount" placeholder="Enter account number" min="1" required>
+                                </div>
+                                <small id="depositPreview" class="live-preview"></small>
+                            </div>
+
+                            <div class="field">
+                                <label>Deposit Amount (PKR)</label>
+                                <div class="glass-input">
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                    <input type="number" id="depositAmount" placeholder="0.00" min="0.01" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-gradient full-btn">
+                                <i class="fa-solid fa-plus"></i> Confirm Deposit
+                            </button>
+                        </form>
+                        <div id="depositResult" class="result-box"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 5. WITHDRAW PAGE ==================== -->
+            <section id="withdrawPage" class="page-section" style="display: none;">
+                <div class="center-box">
+                    <div class="glass-panel neon-border-card form-card">
+                        <div class="form-card-head">
+                            <div class="head-badge orange-badge"><i class="fa-solid fa-upload"></i></div>
+                            <h2>Withdraw Money</h2>
+                            <p>Withdraw PKR funds from an existing account</p>
+                        </div>
+
+                        <form id="withdrawForm" class="glass-form">
+                            <div class="field">
+                                <label>Account Number</label>
+                                <div class="glass-input">
+                                    <i class="fa-solid fa-hashtag"></i>
+                                    <input type="number" id="withdrawAccount" placeholder="Enter account number" min="1" required>
+                                </div>
+                                <small id="withdrawPreview" class="live-preview"></small>
+                            </div>
+
+                            <div class="field">
+                                <label>Withdrawal Amount (PKR)</label>
+                                <div class="glass-input">
+                                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                                    <input type="number" id="withdrawAmount" placeholder="0.00" min="0.01" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-gradient full-btn">
+                                <i class="fa-solid fa-minus"></i> Confirm Withdrawal
+                            </button>
+                        </form>
+                        <div id="withdrawResult" class="result-box"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 6. TRANSACTIONS PAGE ==================== -->
+            <section id="transactionsPage" class="page-section" style="display: none;">
+                <div class="glass-panel" style="margin-bottom: 22px;">
+                    <h3 style="margin-bottom: 14px; font-size: 16px;">Account Statement Lookup</h3>
+                    <div class="search-row">
+                        <div class="glass-input" style="flex: 1;">
+                            <i class="fa-solid fa-hashtag"></i>
+                            <input type="number" id="historyAccountNumber" placeholder="Enter account number (leave empty for all)" min="1">
+                        </div>
+                        <button type="button" id="searchHistoryBtn" class="btn-gradient">View Statement</button>
+                    </div>
+                    <div id="historyAccountInfo" style="color: #38bdf8; font-size: 13px; margin-top: 10px;"></div>
+                </div>
+
+                <div class="glass-panel">
+                    <div class="panel-header" style="margin-bottom: 14px;">
+                        <h3>Transactions Log</h3>
+                        <span id="transactionCount" class="glass-pill">0 Transactions</span>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Sr#</th>
+                                    <th>Account No.</th>
+                                    <th>Transaction Type</th>
+                                    <th>Amount (PKR)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTableBody">
+                                <tr><td colspan="4">No transactions recorded.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 7. BALANCE INQUIRY PAGE ==================== -->
+            <section id="balancePage" class="page-section" style="display: none;">
+                <div class="center-box">
+                    <div class="glass-panel neon-border-card form-card">
+                        <div class="form-card-head">
+                            <div class="head-badge"><i class="fa-solid fa-magnifying-glass-dollar"></i></div>
+                            <h2>Balance Inquiry</h2>
+                            <p>Check current available balance of any account</p>
+                        </div>
+
+                        <form id="balanceForm" class="glass-form">
+                            <div class="field">
+                                <label>Account Number</label>
+                                <div class="glass-input">
+                                    <i class="fa-solid fa-hashtag"></i>
+                                    <input type="number" id="balanceAccount" placeholder="Enter account number" min="1" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-gradient full-btn">
+                                <i class="fa-solid fa-magnifying-glass"></i> Check Balance
+                            </button>
+                        </form>
+                        <div id="balanceResult" class="result-box"></div>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                © 2026 NovaBank Neon Fintech • C++ Core Banking System
+            </footer>
+        </main>
+    </div>
+
+    <!-- ==================== FROSTED GLASS POPUP MODAL (EXACT IMAGE STYLE) ==================== -->
+    <div id="accountModal" class="modal">
+        <div class="modal-glass-box">
+            <button type="button" id="closeModal" class="modal-close-x">&times;</button>
+
+            <div class="modal-center-head">
+                <div class="modal-icon-box">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h2>Create New Account</h2>
+                <p>Open a new customer vault in PKR</p>
+            </div>
+
+            <form id="accountForm" class="glass-form">
+                <div class="field">
+                    <label>Account Number</label>
+                    <div class="glass-input">
+                        <i class="fa-regular fa-credit-card"></i>
+                        <input type="number" id="accountNumber" placeholder="1003" min="1" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Customer Full Name</label>
+                    <div class="glass-input">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" id="customerName" placeholder="Abdul Aali" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Initial Deposit (PKR)</label>
+                    <div class="glass-input">
+                        <span class="currency-prefix">Rs.</span>
+                        <input type="number" id="initialBalance" placeholder="25000.00" min="0" step="0.01" required style="padding-left: 44px;">
+                    </div>
+                </div>
+
+                <div class="modal-btn-row">
+                    <button type="button" id="cancelModalBtn" class="btn-translucent">Cancel</button>
+                    <button type="submit" class="btn-gradient">
+                        <i class="fa-solid fa-plus"></i> Create Account
+                    </button>
+                </div>
+            </form>
+            <div id="createAccountResult" class="result-box"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

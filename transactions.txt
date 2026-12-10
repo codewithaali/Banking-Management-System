@@ -1,0 +1,4 @@
+1003 Initial_Deposit 20000.00
+12345 Initial_Deposit 1000.00
+12345 Transfer_Out_To_1003 1000.00
+1003 Transfer_In_From_12345 1000.00
